@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f1f3f6;
+}
+
+.card{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+img{
+width:100px;
+height:100px;
+border-radius:50%;
+}
+
+button{
+padding:12px 25px;
+background:red;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<img src="user.jpg">
+
+<h2>Amit Kumar</h2>
+
+<p>amit@email.com</p>
+
+<p>+91 9876543210</p>
+
+<br>
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<script>
+
+function logout(){
+
+alert("Logout Successful");
+
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

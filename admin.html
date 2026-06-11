@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-CART Admin Panel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f1f3f6;
+padding:15px;
+}
+
+.header{
+background:#2874f0;
+color:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.add-btn{
+background:#2874f0;
+color:white;
+width:100%;
+}
+
+.delete-btn{
+background:red;
+color:white;
+}
+
+.edit-btn{
+background:green;
+color:white;
+}
+
+.product{
+background:#fff;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
+img{
+width:80px;
+height:80px;
+border-radius:8px;
+object-fit:cover;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+<h2>E-CART Admin Dashboard</h2>
+</div>
+
+<div class="card">
+
+<h3>Add Product</h3>
+
+<input type="text" id="name" placeholder="Product Name">
+
+<input type="number" id="price" placeholder="Price">
+
+<input type="text" id="image" placeholder="Image URL">
+
+<button class="add-btn" onclick="addProduct()">
+Add Product
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>All Products</h3>
+
+<div id="productList"></div>
+
+</div>
+
+<script>
+
+let products =
+JSON.parse(localStorage.getItem("products")) || [];
+
+function addProduct(){
+
+let name =
+document.getElementById("name").value;
+
+let price =
+document.getElementById("price").value;
+
+let image =
+document.getElementById("image").value;
+
+products.push({
+name,
+price,
+image
+});
+
+saveProducts();
+
+document.getElementById("name").value="";
+document.getElementById("price").value="";
+document.getElementById("image").value="";
+
+}
+
+function saveProducts(){
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+showProducts();
+
+}
+
+function deleteProduct(index){
+
+products.splice(index,1);
+
+saveProducts();
+
+}
+
+function showProducts(){
+
+let list =
+document.getElementById("productList");
+
+list.innerHTML="";
+
+products.forEach((p,index)=>{
+
+list.innerHTML += `
+
+<div class="product">
+
+<img src="${p.image}">
+
+<h4>${p.name}</h4>
+
+<p>₹${p.price}</p>
+
+<button
+class="delete-btn"
+onclick="deleteProduct(${index})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+showProducts();
+
+</script>
+
+</body>
+</html>

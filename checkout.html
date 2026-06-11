@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f1f3f6;
+padding:10px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+}
+
+h2{
+margin-bottom:10px;
+color:#2874f0;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.product{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.product img{
+width:90px;
+height:90px;
+border-radius:8px;
+object-fit:cover;
+}
+
+.price{
+color:green;
+font-size:20px;
+font-weight:bold;
+}
+
+.payment-option{
+padding:10px;
+border:1px solid #ddd;
+margin:8px 0;
+border-radius:5px;
+}
+
+.place-order{
+width:100%;
+padding:15px;
+background:#2874f0;
+color:white;
+font-size:18px;
+border:none;
+border-radius:8px;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+color:green;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h2>Product</h2>
+
+<div class="product">
+
+<img src="shirt1.jpg">
+
+<div>
+<h3>Men Casual Shirt</h3>
+<p>Size: XL</p>
+<p>Qty: 1</p>
+<p class="price">₹299</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Delivery Address</h2>
+
+<input type="text" placeholder="Full Name">
+
+<input type="tel" placeholder="Mobile Number">
+
+<textarea rows="4" placeholder="Full Address"></textarea>
+
+<input type="text" placeholder="Pincode">
+
+<input type="text" placeholder="City">
+
+<input type="text" placeholder="State">
+
+</div>
+
+<div class="card">
+
+<h2>Select Payment Method</h2>
+
+<div class="payment-option">
+<input type="radio" name="pay"> PhonePe
+</div>
+
+<div class="payment-option">
+<input type="radio" name="pay"> Google Pay
+</div>
+
+<div class="payment-option">
+<input type="radio" name="pay"> Paytm
+</div>
+
+<div class="payment-option">
+<input type="radio" name="pay"> Navi UPI
+</div>
+
+<div class="payment-option">
+<input type="radio" name="pay"> Cash On Delivery
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Order Summary</h2>
+
+<p>Product Price : ₹299</p>
+<p>Delivery Charge : ₹0</p>
+<p>Discount : ₹100</p>
+
+<hr><br>
+
+<p class="total">Total Amount : ₹199</p>
+
+</div>
+
+<button class="place-order" onclick="placeOrder()">
+Place Order
+</button>
+
+<script>
+
+function placeOrder(){
+
+alert("Order Placed Successfully!");
+
+window.location.href="success.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-CART STORE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f4f4f4;
+}
+
+header{
+  background:#2874f0;
+  color:white;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+}
+
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:15px;
+  justify-content:center;
+}
+
+.card{
+  width:220px;
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+  cursor:pointer;
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.price{
+  color:green;
+  font-weight:bold;
+}
+
+.btn{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.cartBtn{background:#ff9f00;color:white;}
+.buyBtn{background:#fb641b;color:white;}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+  background:white;
+  width:90%;
+  max-width:500px;
+  margin:50px auto;
+  padding:15px;
+  border-radius:10px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:22px;
+}
+
+select{
+  width:100%;
+  padding:8px;
+  margin-top:10px;
+}
+
+.upload{
+  margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>E-CART SHOPPING STORE</header>
+
+<div class="container" id="productList"></div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">X</span>
+    <h2 id="pName"></h2>
+    <img id="pImg" style="width:100%;border-radius:10px">
+
+    <p class="price" id="pPrice"></p>
+
+    <label>Select Size</label>
+    <select id="sizeBox"></select>
+
+    <h4>Size Chart</h4>
+    <div id="sizeChart"></div>
+
+    <button class="btn cartBtn">Add to Cart</button>
+    <button class="btn buyBtn">Buy Now</button>
+  </div>
+</div>
+
+<script>
+// PRODUCT DATA
+let products = [
+  // SHIRTS
+  {id:1,name:"men shirt cotton blend grew colour",price:299,cat:"shirt",img:"https://i.postimg.cc/pryRmgJh/shirt1.jpg",sizes:["S","M","XL","XXL"]},
+  {id:2,name:"men shirt cotton blend black colour",price:349,cat:"shirt",img:"https://i.postimg.cc/GtZwH9pW/IMG-20260610-145114.jpg",sizes:["S","M","XL","XXL"]},
+  {id:3,name:"men shirt cotton blend maroon colour",price:399,cat:"shirt",img:"https://i.postimg.cc/R0GkwgF7/Screenshot-20260609-203307.jpg",sizes:["S","M","XL","XXL"]},
+  {id:4,name:"men shirt cotton blend checked ",price:319,cat:"shirt",img:"https://i.postimg.cc/667Q5vjb/IMG-20260610-145145.jpg",sizes:["S","M","XL","XXL"]},
+  {id:5,name:"men shirt cotton blend checked",price:289,cat:"shirt",img:"https://i.postimg.cc/WprPH6YC/IMG-20260610-145155.jpg",sizes:["S","M","XL","XXL"]},
+
+  // SHOES
+  {id:6,name:"sport Shoes for men",price:399,cat:"shoes",img:"https://i.postimg.cc/ry5vJyK1/Screenshot-20260610-235940.jpg",sizes:["7","8","9"]},
+  {id:7,name:"formal Shoes for men ",price:499,cat:"shoes",img:"https://i.postimg.cc/rpdHtMBR/Screenshot-20260610-235855.jpg",sizes:["7","8","9"]},
+  {id:8,name:"casual Shoes for men",price:599,cat:"shoes",img:"https://i.postimg.cc/J08YgJGt/Screenshot-20260610-235809.jpg",sizes:["7","8","9"]},
+  {id:9,name:"slippers for men",price:349,cat:"shoes",img:"https://i.postimg.cc/bv8GZwDr/Screenshot-20260611-100604.jpg",sizes:["7","8","9"]},
+  {id:10,name:"sandals for men",price:349,cat:"shoes",img:"https://i.postimg.cc/3NyNsyV5/Screenshot-20260611-100744.jpg",sizes:["7","8","9"]},
+
+  // TSHIRTS
+  {id:11,name:"T-Shirt for men white colour",price:199,cat:"tshirt",img:"https://i.postimg.cc/MGPjg8Ht/IMG-20260611-101314.jpg",sizes:["S","M","XL","XXL"]},
+  {id:12,name:"T-Shirt for men black",price:249,cat:"tshirt",img:"https://i.postimg.cc/jd0npcxv/IMG-20260611-101300.jpg",sizes:["S","M","XL","XXL"]},
+  {id:13,name:"T-Shirt for men",price:299,cat:"tshirt",img:"https://i.postimg.cc/Vk4Sbcjn/IMG-20260611-101244.jpg",sizes:["S","M","XL","XXL"]},
+  {id:14,name:"T-Shirt for men",price:219,cat:"tshirt",img:"https://i.postimg.cc/V605Tr2H/Screenshot-20260611-101217.jpg",sizes:["S","M","XL","XXL"]},
+
+  // BAGS
+  {id:15,name:"school bag",price:599,cat:"bag",img:"https://i.postimg.cc/TYfYj427/Screenshot-20260611-101857.jpg",sizes:["FREE SIZE"]},
+  {id:16,name:"school bag",price:499,cat:"bag",img:"https://i.postimg.cc/Nj0sS2Hm/Screenshot-20260611-101839.jpg",sizes:["FREE SIZE"]},
+  {id:17,name:"school bag",price:605,cat:"bag",img:"https://i.postimg.cc/rm5MxSBs/Screenshot-20260611-101733.jpg",sizes:["FREE SIZE"]},
+
+  // JEANS
+  {id:18,name:"Jeans for men blue colour",price:699,cat:"jeans",img:"https://i.postimg.cc/QtZr8FHz/Screenshot-20260611-102239.jpg",sizes:["28","30","32"]},
+  {id:19,name:"Jeans for men black colour",price:749,cat:"jeans",img:"https://i.postimg.cc/MHW2Bg0B/Screenshot-20260611-102254.jpg",sizes:["28","30","32"]},
+  {id:20,name:"Jeans for men in cargo black colour 6 pocket",price:599,cat:"jeans",img:"https://i.postimg.cc/Rh31gZTq/Screenshot-20260611-102527.jpg",sizes:["28","30","32"]},
+  {id:21,name:"Jeans for men in cargo blue colour 6 pocket",price:599,cat:"jeans",img:"https://i.postimg.cc/9ftL90xH/Screenshot-20260611-102559.jpg",sizes:["28","30","32"]},
+];
+
+let cart = [];
+
+function render(){
+  let box = document.getElementById("productList");
+  box.innerHTML = "";
+
+  products.forEach(p=>{
+    box.innerHTML += `
+    <div class="card" onclick="openModal(${p.id})">
+      <img src="${p.img || 'https://via.placeholder.com/200'}">
+      <h4>${p.name}</h4>
+      <p class="price">₹${p.price}</p>
+
+      <input type="file" class="upload" onchange="uploadImg(event,${p.id})">
+
+      <button class="btn cartBtn" onclick="addCart(event,${p.id})">Add to Cart</button>
+      <button class="btn buyBtn" onclick="buyNow(event,${p.id})">Buy Now</button>
+    </div>
+    `;
+  });
+}
+
+function uploadImg(e,id){
+  let file = e.target.files[0];
+  let reader = new FileReader();
+
+  reader.onload = function(){
+    products = products.map(p=>{
+      if(p.id==id) p.img = reader.result;
+      return p;
+    });
+    render();
+  }
+  reader.readAsDataURL(file);
+}
+
+function openModal(id){
+  let p = products.find(x=>x.id==id);
+
+  document.getElementById("modal").style.display="block";
+  document.getElementById("pName").innerText=p.name;
+  document.getElementById("pImg").src=p.img || "https://via.placeholder.com/300";
+  document.getElementById("pPrice").innerText="₹"+p.price;
+
+  let sizeBox = document.getElementById("sizeBox");
+  sizeBox.innerHTML="";
+  p.sizes.forEach(s=>{
+    sizeBox.innerHTML+=`<option>${s}</option>`;
+  });
+
+  // size chart
+  let chart="";
+  if(p.cat=="shirt" || p.cat=="tshirt"){
+    chart="S=Chest 36, M=38, XL=42, XXL=44";
+  }
+  else if(p.cat=="shoes"){
+    chart="7=25cm, 8=26cm, 9=27cm";
+  }
+  else if(p.cat=="jeans"){
+    chart="28=Waist 28in, 30=30in, 32=32in";
+  }
+  else{
+    chart="Free Size Product";
+  }
+
+  document.getElementById("sizeChart").innerText=chart;
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+function addCart(e,id){
+  e.stopPropagation();
+  cart.push(id);
+  alert("Added to cart");
+}
+
+function buyNow(e,id){
+  e.stopPropagation();
+  alert("Order placed successfully!");
+}
+
+render();
+</script>
+
+</body>
+</html>

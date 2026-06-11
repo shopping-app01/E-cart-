@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Cart</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f1f3f6;
+padding:10px;
+}
+
+.cart-item{
+background:white;
+padding:10px;
+margin-bottom:10px;
+border-radius:10px;
+display:flex;
+gap:10px;
+}
+
+.cart-item img{
+width:90px;
+height:90px;
+border-radius:10px;
+}
+
+button{
+padding:8px 12px;
+margin:5px;
+}
+
+.total{
+background:white;
+padding:15px;
+border-radius:10px;
+font-size:22px;
+font-weight:bold;
+color:green;
+}
+
+.checkout{
+width:100%;
+padding:15px;
+background:#2874f0;
+color:white;
+border:none;
+font-size:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>My Cart</h2>
+
+<div id="cartContainer"></div>
+
+<div class="total">
+Total ₹ <span id="totalPrice">0</span>
+</div>
+
+<br>
+
+<button class="checkout"
+onclick="window.location='checkout.html'">
+Proceed To Checkout
+</button>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let container =
+document.getElementById("cartContainer");
+
+let total = 0;
+
+function loadCart(){
+
+container.innerHTML="";
+
+total=0;
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.qty;
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div>
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+<button onclick="minusQty(${index})">-</button>
+
+${item.qty}
+
+<button onclick="plusQty(${index})">+</button>
+
+<br>
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("totalPrice")
+.innerHTML = total;
+
+}
+
+function plusQty(index){
+
+cart[index].qty++;
+
+saveCart();
+
+}
+
+function minusQty(index){
+
+if(cart[index].qty>1){
+
+cart[index].qty--;
+
+saveCart();
+
+}
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+saveCart();
+
+}
+
+function saveCart(){
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+loadCart();
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

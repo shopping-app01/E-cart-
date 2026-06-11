@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPI Payment QR</title>
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:400px;
+margin:auto;
+}
+
+img{
+width:250px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.paydone{
+background:green;
+color:white;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+<h2>Scan & Pay via UPI</h2>
+
+<!-- QR CODE -->
+<img id="https://i.postimg.cc/C1bn5nJ7/Account-QRCode-India-Post-Payment-Bank-6940-DARK-THEME.png">
+
+<p><b>UPI ID:</b> 9523554788@ybl</p>
+<p><b>Amount:</b> ₹499</p>
+
+<button class="paydone" onclick="paid()">I Have Paid</button>
+
+<button class="whatsapp" onclick="sendWhatsApp()">
+Send Payment Proof on WhatsApp
+</button>
+
+</div>
+
+<script>
+
+let upi = "yourupi@bank";
+let name = "My Shop";
+let amount = 499;
+
+// QR Code generate (Google Chart API)
+let qrURL =
+`https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=upi://pay?pa=${upi}%26pn=${name}%26am=${amount}%26cu=INR`;
+
+document.getElementById("qr").src = qrURL;
+
+// WhatsApp number
+let phone = "919523554788"; // +91 add karo
+
+function paid(){
+alert("Thank you! Now send screenshot on WhatsApp.");
+}
+
+function sendWhatsApp(){
+
+let msg =
+`Hello, I have completed payment.
+UPI ID: ${upi}
+Amount: ₹${amount}
+Please verify my order.`;
+
+// WhatsApp open link
+let url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
